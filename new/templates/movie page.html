@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Movie Details - Vetri Cinemas</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #121212;
+      color: #ffffff;
+    }
+
+    header {
+      background-color: #1c1c1c;
+      padding: 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.5em;
+      color: #fdda0d;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      padding: 30px 20px;
+      text-align: center;
+      background-color: #1a1a1a;
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.4);
+    }
+
+    .poster img {
+      width: 100%;
+      max-width: 300px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+      margin-bottom: 20px;
+    }
+
+    .details h2 {
+      font-size: 2em;
+      color: #00ffd5;
+      margin-bottom: 10px;
+    }
+
+    .tags {
+      margin-bottom: 15px;
+      color: #bbb;
+      font-size: 1em;
+    }
+
+    .description {
+      font-size: 1.1em;
+      line-height: 1.5;
+      color: #e0e0e0;
+      margin-bottom: 30px;
+    }
+
+    .showtimes h3 {
+      color: #fdda0d;
+      margin-bottom: 15px;
+    }
+
+    .showtime-btn {
+      background-color: #00eaff;
+      border: none;
+      padding: 10px 15px;
+      margin: 8px 8px 0 0;
+      border-radius: 5px;
+      color: #000;
+      font-weight: bold;
+      text-decoration: none;
+      display: inline-block;
+      transition: background 0.3s;
+    }
+
+    .showtime-btn:hover {
+      background-color: #00bcd4;
+    }
+
+    footer {
+      background-color: #1c1c1c;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+      color: #777;
+    }
+
+    @media(max-width: 768px) {
+      .poster img {
+        width: 80%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Vetri Cinemas - Movie Details</h1>
+  </header>
+
+  <div class="container">
+    <div class="poster">
+      <img src="{{ url_for('static', filename=movie_image) }}" alt="{{ movie_name }}">
+    </div>
+
+    <div class="details">
+      <h2>{{ movie_title }}</h2>
+      <div class="tags">
+        {{ movie_details|safe }}
+      </div>
+
+    ...
+      <div class="showtimes">
+        <h3>Available Showtimes:</h3>
+        {% for show in showtimes %}
+          <a class="showtime-btn" href="{{ url_for('booking_seat') }}?movie={{ movie_name|urlencode }}&time={{ show|urlencode }}">{{ show }}</a>
+        {% endfor %}
+      </div>
+...
+    </div>
+  </div>
+
+  <footer>
+    © 2025 Vetri Cinemas | Experience 4K Laser & Dolby Atmos
+  </footer>
+
+</body>
+</html>

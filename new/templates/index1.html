@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Theater Home - VETRI CINEMAS</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+
+  <style>
+    * html,body{
+      margin:0;
+      padding:0;
+      box-sizing: border-box;
+    }
+    body,
+    html {
+      height: 100%;
+      font-family: 'Segoe UI', sans-serif;
+      overflow-x: hidden;
+      position: relative;
+      color: #fff;
+    }
+    /* Video Background */
+    .video-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: -1;
+      overflow: hidden;
+    }
+    .carousel {
+    position: relative;
+    max-width: 600px;
+    margin: auto;
+    overflow: hidden;
+  }
+  .slides {
+    display: flex;
+    width: 300%; /* 3 images */
+    transition: transform 0.5s ease-in-out;
+  }
+  .slides img {
+    width: 100%;
+    flex-shrink: 0;
+  }
+  /* Navigation buttons */
+  .prev, .next {
+    cursor: pointer;
+    position: absolute;
+    top: 50%;
+    padding: 8px;
+    margin-top: -20px;
+    color: white;
+    font-weight: bold;
+    font-size: 18px;
+    background-color: rgba(0,0,0,0.5);
+    border-radius: 50%;
+    user-select: none;
+  }
+  .prev { left: 10px; }
+  .next { right: 10px; }
+
+
+    .video-bg video {
+      width: 70%;
+      height: 70%;
+      object-fit: cover;
+    }
+
+    header {
+      text-align: center;
+      padding: 30px 20px;
+      background-color: rgba(0, 0, 0, 0.6);
+    }
+
+    header h1 {
+      color: #fdda0d;
+      font-size: 5.8em;
+    }
+
+    .features {
+      font-size: 1.2em;
+      margin-top: 10px;
+      color: #00ffd5;
+    }
+
+    /* Upcoming Movies */
+    .upcoming-section {
+      padding: 50px 20px 30px;
+      background-color: rgba(0, 0, 0, 0.85);
+      text-align: center;
+    }
+
+    .upcoming-section h2 {
+      font-size: 2em;
+      margin-bottom: 30px;
+      color: #00ffd5;
+    }
+
+    .upcoming-grid {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .upcoming-card {
+      background-color: #222;
+      border-radius: 12px;
+      overflow: hidden;
+      width: 180px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+      transition: transform 0.3s;
+    }
+
+    .upcoming-card:hover {
+      transform: scale(1.05);
+    }
+
+    .upcoming-card img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .upcoming-card h4 {
+      padding: 10px 0;
+      color: #fdda0d;
+    }
+
+    /* Now Showing Movies */
+    .now-showing-section {
+      padding: 40px 20px;
+      background-color: rgba(0, 0, 0, 0.85);
+      text-align: center;
+    }
+
+    .now-showing-section h2 {
+      font-size: 2em;
+      margin-bottom: 30px;
+      color: #ffb300;
+    }
+
+    .now-showing-grid {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .now-movie {
+      background: #2a2a2a;
+      padding: 15px;
+      border-radius: 10px;
+      width: 200px;
+      text-align: center;
+    }
+
+    .now-movie img {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+    }
+
+    .now-movie h3 {
+      color: #fdda0d;
+      margin-top: 10px;
+    }
+
+    .now-movie p {
+      font-size: 0.9em;
+      color: #ccc;
+    }
+
+    .now-movie button {
+      margin-top: 10px;
+      background: #fdda0d;
+      border: none;
+      padding: 10px;
+      width: 100%;
+      border-radius: 5px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    footer {
+      background-color: rgba(31, 31, 31, 0.9);
+      text-align: center;
+      padding: 15px;
+      color: #999;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Background Video 
+  <div class="video-bg">
+    <video autoplay muted loop>
+      <source src="background.mp4" type="video/mp4" />
+      Your browser does not support HTML5 video.
+    </video>
+  </div>-->
+
+   <!-- Header -->
+  <header style="position: relative; z-index: 1;">
+    <h1>VETRI CINEMAS AC/DTS</h1>
+    <div class="features">🎥 4K Laser Projection | 🎧 Dolby Atmos Sound</div>
+  </header>
+
+  <div class="carousel">
+  <div class="slides" id="slides">
+    <img src="{{url_for('static',filename='vetri1.jpg')}}" alt="Slide 1" />
+    <img src="{{url_for('static',filename='vetri2.jpg')}}" alt="Slide 2" />
+    <img src="{{url_for('static',filename='vetri3.jpg')}}" alt="Slide 3" />
+  </div>
+
+  <div class="prev" onclick="changeSlide(-1)">&#10094;</div>
+  <div class="next" onclick="changeSlide(1)">&#10095;</div>
+</div>
+  <!-- Upcoming Movies Section -->
+  <section class="upcoming-section">
+    <h2>🎬 Coming Soon</h2>
+    <div class="upcoming-grid">
+      <div class="upcoming-card">
+        <img src="{{ url_for('static', filename='coolie.jpg') }}" alt="Kalki 2898 AD" />
+        <h4>Coolie</h4>
+      </div>
+      <div class="upcoming-card">
+        <img src="{{ url_for('static', filename='jana nayagan.jpg') }}" alt="Indian 2" />
+        <h4>Jana Nayagan</h4>
+      </div>
+      <div class="upcoming-card">
+        <img src="{{ url_for('static', filename='avathar.jpg') }}" alt="Vikram 2" />
+        <h4>Avatar Fire And Ash</h4>
+      </div>
+      <div class="upcoming-card">
+        <img src="{{ url_for('static', filename='superman.jpg') }}" alt="KGF Chapter 3" />
+        <h4>Superman</h4>
+      </div>
+    </div>
+  </section>
+
+  <!-- Now Showing Section -->
+  <section class="now-showing-section">
+    <h2>🍿 Now Showing</h2>
+    <div class="now-showing-grid">
+      <div class="now-movie">
+        <img src="{{ url_for('static', filename='jurassic.jpg') }}" alt="jurassic"/>
+        <h3>Jurassic World</h3>
+        <p>3h | Thriller | English</p>
+        <button onclick="location.href='{{ url_for('movie_page', movie='jurassic_world') }}'">Book Now</button>
+      </div>
+      <div class="now-movie">
+        <img src="{{ url_for('static', filename='kubera.jpg') }}" alt="kubera">
+        <h3>kubera</h3>
+        <p>2h 45m | Action | Tamil</p>
+        <button onclick="location.href='{{ url_for('movie_page', movie='kubera') }}'">Book Now</button>
+      </div>
+      <div class="now-movie">
+        <img src="{{ url_for('static', filename='3bhk.jpg') }}" alt="3BHK" />
+        <h3>3BHK</h3>
+        <p>2h 50m | Thriller | Tamil</p>
+        <button onclick="location.href='{{ url_for('movie_page', movie='3bhk') }}'">Book Now</button>
+      </div>
+    </div>
+    <!-- <div class="auth-buttons">
+  <button onclick="location.href='login.html'">Login</button>
+  <button onclick="location.href='signup.html'">Sign Up</button>
+</div> -->
+
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    © 2025 Vetri Cinemas | Experience The Future of Cinema
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q"
+    crossorigin="anonymous"></script>
+
+</body>
+
+</html>

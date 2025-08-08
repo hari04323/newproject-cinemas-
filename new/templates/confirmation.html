@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Booking Confirmation</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #1b1b1b;
+      color: #fff;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 50px auto;
+      background-color: #2a2a2a;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.5);
+    }
+
+    h2 {
+      text-align: center;
+      color: #00ffd5;
+      margin-bottom: 20px;
+    }
+
+    .details {
+      line-height: 1.8;
+      font-size: 1.1em;
+    }
+
+    .qr-container {
+      text-align: center;
+      margin-top: 30px;
+    }
+
+    #qrcode {
+      margin: auto;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 30px;
+    }
+
+    .buttons button {
+      flex: 1;
+      padding: 10px;
+      margin: 0 10px;
+      background-color: #00ffd5;
+      color: #000;
+      border: none;
+      border-radius: 5px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .buttons button:hover {
+      background-color: #00bfa1;
+    }
+
+    @media print {
+      .buttons {
+        display: none;
+      }
+      body {
+        background-color: white;
+        color: black;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container" id="ticket">
+    <h2>🎟️ Booking Confirmed</h2>
+
+    <div class="details">
+       <p>Movie: {{ movie }}</p>
+<p>Date: {{ date }}</p>
+<p>Time: {{ time }}</p>
+<p>Seats: {{ seats }}</p>
+<p>Total: ₹{{ amount }}</p>
+
+    <div class="qr-container">
+      <p><strong>Scan for Ticket Details:</strong></p>
+      <div id="qrcode"></div>
+    </div>
+
+    <div class="buttons">
+      <button onclick="window.print()">🖨️ Print Ticket</button>
+      <button onclick="downloadPDF()">📥 Download Ticket</button>
+    </div>
+  </div>
+
+  <!-- QR Code Generator Library (minified) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script>
+    // Sample ticket data
+    const ticketData = {
+      movie: "Oppenheimer",
+      date: "2025-07-07",
+      time: "5:00 PM",
+      seats: ["B1", "B2", "B3"],
+      class: "First Class",
+      amount: "₹600"
+    };
+
+    const qrText = `
+Movie: ${ticketData.movie}
+Date: ${ticketData.date}
+Time: ${ticketData.time}
+Seats: ${ticketData.seats.join(", ")}
+Class: ${ticketData.class}
+Amount: ${ticketData.amount}
+    `;
+
+    new QRCode(document.getElementById("qrcode"), {
+      text: qrText.trim(),
+      width: 150,
+      height: 150,
+      colorDark: "#000",
+      colorLight: "#fff",
+      correctLevel: QRCode.CorrectLevel.H
+    });
+
+    function downloadPDF() {
+      window.print(); // triggers browser print to allow Save as PDF
+    }
+  </script>
+ 
+
+
+</body>
+</html>

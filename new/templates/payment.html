@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Payment Page - Vetri Cinemas</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #121212;
+      color: #fff;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #1c1c1c;
+      padding: 20px;
+      text-align: center;
+      font-size: 2em;
+      color: #00ffd5;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: auto;
+      padding: 30px;
+      background-color: #1e1e1e;
+      border-radius: 10px;
+      margin-top: 40px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #fdda0d;
+    }
+
+    .section {
+      margin-bottom: 30px;
+    }
+
+    .section-title {
+      font-weight: bold;
+      margin-bottom: 10px;
+      color: #00eaff;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      font-size: 1em;
+      border: none;
+      border-radius: 5px;
+      background-color: #333;
+      color: #fff;
+    }
+
+    .pay-btn {
+      background-color: #00ffd5;
+      color: #000;
+      font-size: 1.1em;
+      padding: 12px;
+      width: 100%;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 20px;
+      text-align: center;
+      font-weight: bold;
+      display: block;
+      text-decoration: none;
+    }
+
+    .pay-btn:hover {
+      background-color: #00e1d1;
+    }
+
+    .payment-columns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .payment-box {
+      flex: 1 1 250px;
+      background-color: #2a2a2a;
+      padding: 20px;
+      border-radius: 8px;
+    }
+
+    @media (max-width: 600px) {
+      .payment-columns {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>Vetri Cinemas - Payment</header>
+
+  <div class="container">
+    <h2>Select Payment Method</h2>
+
+    <div class="payment-columns">
+      <!-- UPI Payment -->
+      <div class="payment-box">
+        <div class="section-title">UPI Payment</div>
+        <div class="form-group">
+          <label>Select UPI App</label>
+          <select>
+            <option>Paytm</option>
+            <option>PhonePe</option>
+            <option>GPay</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Enter UPI ID</label>
+          <input type="text" placeholder="example@upi" />
+        </div>
+      </div>
+
+      <!-- Card Payment -->
+      <div class="payment-box">
+        <div class="section-title">Debit Card Payment</div>
+        <div class="form-group">
+          <label>Card Number</label>
+          <input type="text" placeholder="1234 5678 9012 3456" />
+        </div>
+        <div class="form-group">
+          <label>Cardholder Name</label>
+          <input type="text" placeholder="Your Name" />
+        </div>
+        <div class="form-group">
+          <label>Expiry Date</label>
+          <input type="month" />
+        </div>
+        <div class="form-group">
+          <label>CVV</label>
+          <input type="password" maxlength="3" placeholder="123" />
+        </div>
+      </div>
+    </div>
+
+
+<form id="paymentForm" action="{{ url_for('confirmation') }}" method="post" style="margin:0;">
+  <input type="hidden" name="movie" value="{{ movie }}">
+  <input type="hidden" name="time" value="{{ time }}">
+  <input type="hidden" name="date" value="{{ date }}">
+  <input type="hidden" name="seats" value="{{ seats }}">
+  <input type="hidden" name="amount" id="amountInput" value="{{ amount }}">
+  <!-- payment inputs -->
+</form>
+
+
+</div>
+
+<!-- Pay Now button at the bottom center -->
+<div style="position: fixed; left: 0; right: 0; bottom: 30px; display: flex; justify-content: center; z-index: 1000;">
+  <button type="submit" id="payNowBtn" form="paymentForm" class="pay-btn" style="max-width: 350px;">Pay Now ₹{{ amount }}</button>
+</div>
+</style>
+<script>
+  // Calculate amount based on number of seats
+  document.addEventListener('DOMContentLoaded', function() {
+    var seats = "{{ seats }}";
+    var seatCount = 0;
+    if (seats) {
+      seatCount = seats.split(',').filter(Boolean).length;
+    }
+    var pricePerSeat = 200;
+    var total = seatCount * pricePerSeat;
+    var payNowBtn = document.getElementById('payNowBtn');
+    var amountInput = document.getElementById('amountInput');
+    if (payNowBtn && seatCount > 0) {
+      payNowBtn.textContent = 'Pay Now ₹' + total;
+    }
+    if (amountInput && seatCount > 0) {
+      amountInput.value = total;
+    }
+  });
+</script>
+  </div>
+
+</body>
+</html>
